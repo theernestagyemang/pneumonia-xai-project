@@ -1,0 +1,17 @@
+# Exact versions the training pipeline was tested with
+# (Python 3.12.7, macOS 26 on Apple M3, MPS backend).
+torch==2.12.0
+torchvision==0.27.0
+numpy==2.2.5
+scikit-learn==1.8.0
+pillow==12.2.0
+matplotlib==3.10.9
+tqdm==4.67.3
+
+# Optional: only needed for --tensorboard
+# tensorboard==2.20.0
+
+# Verification of the hand-written Grad-CAM (verify_gradcam.py) and RSNA conversion
+grad-cam==1.5.5
+opencv-python==4.13.0.92
+pydicom==3.0.2  # RSNA DICOM conversion only

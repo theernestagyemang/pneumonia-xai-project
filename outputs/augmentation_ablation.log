@@ -1,0 +1,28 @@
+=== no_augmentation start Thu Sep 17 11:47:58 GMT 2026 ===
+11:48:01 | INFO     | Run resnet50_ablation_noaug on mps
+11:48:01 | INFO     | Train {'NORMAL': 1156, 'PNEUMONIA': 3306} | Val {'NORMAL': 192, 'PNEUMONIA': 552} | class weights [1.9299, 0.6748]
+11:48:01 | INFO     | Phase 'warmup': unfreeze_from=5, 4,098 / 23,512,130 params trainable, head_lr=1.0e-03 backbone_lr=0.0e+00
+11:49:05 | INFO     | Epoch   1 [warmup] train_loss 0.2101 | val_loss 0.1436 auroc 0.9922 auprc 0.9974 sens 0.931 spec 0.979 | 63s 1.1GB  <- best
+11:50:04 | INFO     | Epoch   2 [warmup] train_loss 0.1407 | val_loss 0.1372 auroc 0.9951 auprc 0.9983 sens 0.935 spec 0.995 | 60s 1.1GB  <- best
+11:51:05 | INFO     | Epoch   3 [warmup] train_loss 0.1198 | val_loss 0.0829 auroc 0.9961 auprc 0.9987 sens 0.964 spec 0.974 | 61s 1.1GB  <- best
+11:51:06 | INFO     | Phase 'finetune': unfreeze_from=2, 23,286,786 / 23,512,130 params trainable, head_lr=3.0e-04 backbone_lr=3.0e-05
+11:54:07 | INFO     | Epoch   4 [finetune] train_loss 0.1717 | val_loss 0.0703 auroc 0.9982 auprc 0.9994 sens 0.996 spec 0.896 | 181s 1.2GB  <- best
+11:57:27 | INFO     | Epoch   5 [finetune] train_loss 0.0615 | val_loss 0.0198 auroc 0.9997 auprc 0.9999 sens 0.993 spec 0.995 | 199s 1.3GB  <- best
+12:00:47 | INFO     | Epoch   6 [finetune] train_loss 0.0233 | val_loss 0.0156 auroc 0.9997 auprc 0.9999 sens 0.998 spec 0.995 | 198s 1.2GB  <- best
+12:03:39 | INFO     | Epoch   7 [finetune] train_loss 0.0101 | val_loss 0.0200 auroc 0.9997 auprc 0.9999 sens 0.998 spec 0.995 | 171s 1.2GB
+12:06:35 | INFO     | Epoch   8 [finetune] train_loss 0.0042 | val_loss 0.0249 auroc 0.9997 auprc 0.9999 sens 0.991 spec 0.995 | 174s 1.2GB
+12:09:30 | INFO     | Epoch   9 [finetune] train_loss 0.0023 | val_loss 0.0263 auroc 0.9998 auprc 0.9999 sens 0.995 spec 0.990 | 174s 1.2GB
+12:12:28 | INFO     | Epoch  10 [finetune] train_loss 0.0016 | val_loss 0.0382 auroc 0.9995 auprc 0.9998 sens 0.995 spec 0.984 | 177s 1.3GB
+12:15:28 | INFO     | Epoch  11 [finetune] train_loss 0.0009 | val_loss 0.0233 auroc 0.9998 auprc 0.9999 sens 0.993 spec 0.990 | 178s 1.3GB
+12:18:31 | INFO     | Epoch  12 [finetune] train_loss 0.0011 | val_loss 0.0145 auroc 0.9999 auprc 1.0000 sens 0.996 spec 0.995 | 180s 1.2GB  <- best
+12:21:30 | INFO     | Epoch  13 [finetune] train_loss 0.0020 | val_loss 0.0160 auroc 0.9998 auprc 0.9999 sens 0.996 spec 0.995 | 177s 1.3GB
+12:24:33 | INFO     | Epoch  14 [finetune] train_loss 0.0002 | val_loss 0.0161 auroc 0.9999 auprc 1.0000 sens 0.995 spec 0.995 | 182s 1.3GB
+12:27:40 | INFO     | Epoch  15 [finetune] train_loss 0.0004 | val_loss 0.0277 auroc 0.9997 auprc 0.9999 sens 0.996 spec 0.979 | 184s 1.2GB
+12:30:46 | INFO     | Epoch  16 [finetune] train_loss 0.0005 | val_loss 0.0238 auroc 0.9998 auprc 0.9999 sens 0.993 spec 0.995 | 185s 1.3GB
+12:34:09 | INFO     | Epoch  17 [finetune] train_loss 0.0034 | val_loss 0.0246 auroc 0.9998 auprc 0.9999 sens 0.996 spec 0.990 | 200s 1.2GB
+12:38:29 | INFO     | Epoch  18 [finetune] train_loss 0.0006 | val_loss 0.0311 auroc 0.9997 auprc 0.9999 sens 0.991 spec 0.995 | 259s 1.2GB
+12:38:31 | INFO     | Early stopping: no val AUROC improvement for 6 epochs
+12:38:34 | INFO     | Done. Best epoch 12, val AUROC 0.9999. Checkpoint outputs/runs/resnet50_ablation_noaug/best.pt, curves outputs/runs/resnet50_ablation_noaug/training_curves.png
+=== noaug exit 0 ===
+Thu Sep 17 12:38:36 GMT 2026 DONE
+Thu Sep 17 13:57:48 GMT 2026 WATCHDOG: disk critical (401MB free), stopping training

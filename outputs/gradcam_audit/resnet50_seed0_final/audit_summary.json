@@ -1,0 +1,44 @@
+{
+  "checkpoint": "outputs/runs/resnet50_seed0/best.pt",
+  "arch": "resnet50",
+  "layer": "layer4.2",
+  "score": "margin",
+  "explain": "predicted",
+  "split": "test",
+  "operating_point": {
+    "threshold": 0.47190240025520325,
+    "rule": "max specificity subject to sensitivity >= 0.9",
+    "val_sensitivity": 0.9945652173913043,
+    "val_specificity": 1.0
+  },
+  "counts": {
+    "TP": 388,
+    "FP": 47,
+    "FN": 2,
+    "TN": 187
+  },
+  "sampling": "random",
+  "seed": 0,
+  "sampled": {
+    "TP": [
+      "chest_xray/test/PNEUMONIA/person104_bacteria_491.jpeg",
+      "chest_xray/test/PNEUMONIA/person135_bacteria_646.jpeg",
+      "chest_xray/test/PNEUMONIA/person139_bacteria_665.jpeg",
+      "chest_xray/test/PNEUMONIA/person1637_virus_2834.jpeg",
+      "chest_xray/test/PNEUMONIA/person174_bacteria_832.jpeg",
+      "chest_xray/test/PNEUMONIA/person78_bacteria_382.jpeg"
+    ],
+    "FP": [
+      "chest_xray/test/NORMAL/NORMAL2-IM-0219-0001.jpeg",
+      "chest_xray/test/NORMAL/NORMAL2-IM-0233-0001.jpeg",
+      "chest_xray/test/NORMAL/NORMAL2-IM-0246-0001-0001.jpeg",
+      "chest_xray/test/NORMAL/NORMAL2-IM-0252-0001.jpeg",
+      "chest_xray/test/NORMAL/NORMAL2-IM-0277-0001.jpeg",
+      "chest_xray/test/NORMAL/NORMAL2-IM-0338-0001.jpeg"
+    ],
+    "FN": [
+      "chest_xray/test/PNEUMONIA/person117_bacteria_557.jpeg",
+      "chest_xray/test/PNEUMONIA/person154_bacteria_728.jpeg"
+    ]
+  }
+}

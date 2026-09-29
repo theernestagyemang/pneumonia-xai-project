@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Claude Code local session/settings folder
+.claude/
+
+# Word / PowerPoint lock files
+~$*
+
+# Raw dataset (download separately from Kaggle, see README)
+chest_xray/
+
+# Derived, regenerable image cache
+data/cache_256/
+
+# Large trained model checkpoints (regenerate via train.py / run_comparison.sh)
+outputs/runs/*/*.pt
+outputs/demo/runs/
+
+# Superseded working backup
+Final Defense (before formulas).pptx

@@ -1,0 +1,32 @@
+{
+  "checkpoint": "outputs/runs/resnet50_seed0/best.pt",
+  "arch": "resnet50",
+  "layer": "layer4.2",
+  "score": "margin",
+  "explain": "predicted",
+  "split": "test",
+  "operating_point": {
+    "threshold": 0.47190240025520325,
+    "rule": "max specificity subject to sensitivity >= 0.9",
+    "val_sensitivity": 0.9945652173913043,
+    "val_specificity": 1.0
+  },
+  "counts": {
+    "TP": 388,
+    "FP": 47,
+    "FN": 2,
+    "TN": 187
+  },
+  "sampling": "random",
+  "seed": 0,
+  "sampled": {
+    "TP": [
+      "chest_xray/test/PNEUMONIA/person175_bacteria_835.jpeg",
+      "chest_xray/test/PNEUMONIA/person78_bacteria_387.jpeg"
+    ],
+    "FN": [
+      "chest_xray/test/PNEUMONIA/person117_bacteria_557.jpeg",
+      "chest_xray/test/PNEUMONIA/person154_bacteria_728.jpeg"
+    ]
+  }
+}
