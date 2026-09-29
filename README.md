@@ -18,10 +18,28 @@ audited against the "Right for the Right Reasons" standard (Ross et al.,
 - `final_evaluation.py`, `evaluate_localization.py`, `summarize_runs.py` —
   test-set evaluation, statistical comparison, and reporting.
 - `demo.py` — classify one chest X-ray and show its Grad-CAM heatmap.
-- `outputs/` — figures, Grad-CAM audit panels, and result JSON/CSV files
-  (training checkpoints are excluded, see below).
+- `outputs/` — figures, Grad-CAM audit panels, result JSON/CSV files, and
+  the trained checkpoints (`outputs/runs/*/*.pt`), stored via Git LFS.
 - `thesis.docx`, `Final Defense.pptx`, `Defense_Script_10min.docx` — the
   written thesis and defense materials.
+
+## Trained checkpoints (Git LFS)
+
+`best.pt` and `last.pt` for every ResNet50 and DenseNet121 seed, plus the
+three ablation runs, are committed through
+[Git LFS](https://git-lfs.com/) rather than as ordinary Git blobs, since
+several exceed GitHub's 100MB per-file limit (2.4GB total).
+
+To get the real weights instead of small LFS pointer files:
+
+```bash
+brew install git-lfs   # or your platform's equivalent
+git lfs install
+git clone https://github.com/theernestagyemang/pneumonia-xai-project.git
+```
+
+If you already cloned the repo before installing `git-lfs`, run
+`git lfs pull` inside it afterwards to fetch the actual checkpoint files.
 
 ## Not included
 
@@ -31,18 +49,24 @@ audited against the "Right for the Right Reasons" standard (Ross et al.,
   and place it at `chest_xray/` in the project root.
 - `data/cache_256/` — a resized-image cache regenerated automatically on
   first run.
-- `outputs/runs/*/*.pt` — trained model checkpoints (several hundred MB
-  each). Regenerate with `train.py` or `run_comparison.sh`.
 
 ## Reproducing
+
+The dataset is still needed for evaluation, verification and the audit, even
+when using the checkpoints already in this repo, since those scripts run the
+model over real test images.
 
 ```bash
 pip install -r requirements-train.txt
 python -m src.splits --data-root chest_xray --out data/splits/manifest.csv
-python train.py --arch resnet50 --seed 0
+
+# Using the checkpoints already in outputs/runs/ (after `git lfs pull`):
 python verify_gradcam.py --checkpoint outputs/runs/resnet50_seed0/best.pt
 python gradcam_audit.py --checkpoint outputs/runs/resnet50_seed0/best.pt
 python final_evaluation.py
+
+# Or train from scratch:
+python train.py --arch resnet50 --seed 0
 ```
 
 Exact library versions used for the reported results are pinned in
