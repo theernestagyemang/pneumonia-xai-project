@@ -18,8 +18,7 @@ chest_xray/
 # Derived, regenerable image cache
 data/cache_256/
 
-# Large trained model checkpoints (regenerate via train.py / run_comparison.sh)
-outputs/runs/*/*.pt
+# Superseded smoke-test checkpoint, not a real trained model
 outputs/demo/runs/
 
 # Superseded working backup
